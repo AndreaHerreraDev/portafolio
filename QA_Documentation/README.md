@@ -54,6 +54,7 @@ Aquí documento el proceso de aseguramiento de calidad (QA) del sistema de gesti
 
 ### Requerimientos y Nuevas Características (Features)
 * [FEAT-001](FEAT-001-Paginacion.md) - Implementación de paginación y persistencia de filtros.
+* [FEAT-002](FEAT-002-Unificacion-Footers.md) - Homologación de UI para el footer de trazabilidad.
 
 ### 🛠️ Bitácoras Técnicas y Resolución de Incidentes
 * [Bitácora de Resolución de Errores](Bitacora_Resolucion_Errores.md) - Documentación del ciclo de vida de conflictos de Git, migraciones de base de datos y depuración de entornos compartidos.
