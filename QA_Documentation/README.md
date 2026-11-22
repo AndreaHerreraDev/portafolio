@@ -5,20 +5,18 @@ Aquí documento el proceso de aseguramiento de calidad (QA) del sistema de gesti
 
 ## Módulos Probados:
 1. **Información Personal (Perfil Empleado):** Pruebas de validación de datos, persistencia y seguridad (IDOR).
-2. **Gestión de Tareas:** Pruebas de carga y consistencia de datos.
+2. **Gestión de Tareas:** Pruebas de lógica de negocio, estados, paginación y automatización.
+3. **Gestión de Cuentas (Usuarios):** Pruebas de creación, validación de roles, estados de cuenta y reglas de documentos (PPT).
 
 ## Estructura del Repositorio:
-* `QA_Documentation/`: Contiene los reportes detallados en formato Markdown.
+* `QA_Documentation/`: Contiene todos los reportes detallados en formato Markdown y las bitácoras técnicas.
+* `Archivo_Practicas_Competencia/`: Ejercicios y documentación de prácticas previas relacionadas con bases de datos.
 
+---
 
-# Módulo de Aseguramiento de Calidad (QA) - OperPan
-
-Esta sección del repositorio contiene la documentación, evidencias y matrices de pruebas realizadas para garantizar la calidad del sistema OperPan.
-
-## Índice de Pruebas
+# Índice de Pruebas y Documentación
 
 ### Módulo de Tareas
-
 * [TARE-001](TARE-001.md) - Validación de Panel de Tareas (Administrador).
 * [TARE-002](TARE-002.md) - Creación y asignación de tareas (Administrador).
 * [TARE-003](TARE-003.md) - Ciclo de vida de tareas (Empleado).
@@ -26,14 +24,13 @@ Esta sección del repositorio contiene la documentación, evidencias y matrices 
 * [TARE-005](TARE-005.md) - Validación de fecha límite anterior a hoy (Administrador).
 * [TARE-006](TARE-006.md) - Clasificación de tareas vencidas (Empleado).
 * [TARE-007](TARE-007.md) - Reapertura de Tareas (Administrador).
-* [TARE-008](TARE-008.md) - Memorandos automáticos (Administrador)
-* [TARE-009](TARE-009.md) - Intento de ingreso con rol empleado a panel administrador, mediante la manipulación de la  URL (Empleado)
-
+* [TARE-008](TARE-008.md) - Memorandos automáticos (Administrador).
+* [TARE-009](TARE-009.md) - Intento de ingreso con rol empleado a panel administrador mediante manipulación de URL (Empleado).
 
 ### Módulo de Cuentas
 * [CUEN-001](CUEN-001.md) - Carga del panel y validación de indicadores.
-* [CUEN-002](CUEN-002.md) - reporte CUEN-002 sobre creacion de cuenta y cambio de contraseña obligatorio.
-* [CUEN-002](CUEN-002.md) - Visualización del detalle de un usuario desde módulo cuentas(Administrador).
+* [CUEN-002](CUEN-002.md) - Creación de cuenta y cambio de contraseña obligatorio.
+* [CUEN-003](CUEN-003.md) - Visualización del detalle de un usuario desde módulo cuentas (Administrador).
 * [CUEN-004](CUEN-004.md) - Validación de campos obligatorios vacíos.
 * [CUEN-005](CUEN-005.md) - Validación de documento duplicado.
 * [CUEN-006](CUEN-006.md) - Validación de nombre de usuario duplicado.
@@ -55,7 +52,8 @@ Esta sección del repositorio contiene la documentación, evidencias y matrices 
 * [INFO-002-CORRECCIÓN](INFO-002-CORRECCION.md) - Retest: Corrección de bug de edición.
 * [INFO-005-CORRECCIÓN](INFO-005-CORRECCION.md) - Retest: Corrección de bug de teléfono.
 
+### Requerimientos y Nuevas Características (Features)
+* [FEAT-001](FEAT-001-Paginacion.md) - Implementación de paginación y persistencia de filtros.
 
-
----
-*Nota: La carpeta `Archivo_Practicas_Competencia` contiene ejercicios y documentación de prácticas previas relacionadas con bases de datos y migración, como parte de mi formación técnica.*
+### 🛠️ Bitácoras Técnicas y Resolución de Incidentes
+* [Bitácora de Resolución de Errores](Bitacora_Resolucion_Errores.md) - Documentación del ciclo de vida de conflictos de Git, migraciones de base de datos y depuración de entornos compartidos.
