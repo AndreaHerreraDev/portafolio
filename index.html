@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paula Herrera | Portafolio</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABLES DE COLOR (Paleta de Paula)
+           ========================================= */
+        :root {
+            --dark-brown: #4A3933;
+            --yellow: #F0A500;
+            --orange: #E45826;
+            --beige: #E6D5B8;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+        }
+
+        /* =========================================
+           ESTILOS GLOBALES
+           ========================================= */
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark-brown);
+            background-color: var(--light-gray);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+        }
+
+        .text-orange { color: var(--orange) !important; }
+        .text-yellow { color: var(--yellow) !important; }
+        .bg-beige { background-color: var(--beige) !important; }
+        .bg-dark-brown { background-color: var(--dark-brown) !important; }
+        
+        /* Botones Personalizados */
+        .btn-custom-primary {
+            background-color: var(--orange);
+            color: var(--white);
+            border: 2px solid var(--orange);
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn-custom-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background-color: var(--yellow);
+            transition: all 0.3s ease;
+            z-index: -1;
+            border-radius: 30px;
+        }
+
+        .btn-custom-primary:hover {
+            color: var(--dark-brown);
+            border-color: var(--yellow);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(228, 88, 38, 0.3);
+        }
+
+        .btn-custom-primary:hover::before {
+            width: 100%;
+        }
+
+        .btn-custom-outline {
+            background-color: transparent;
+            color: var(--dark-brown);
+            border: 2px solid var(--dark-brown);
+            border-radius: 30px;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-custom-outline:hover {
+            background-color: var(--dark-brown);
+            color: var(--beige);
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           NAVBAR
+           ========================================= */
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            color: var(--dark-brown) !important;
+        }
+
+        .nav-link {
+            color: var(--dark-brown) !important;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--orange);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--orange) !important;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--beige) 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before, .hero::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero::before {
+            width: 300px;
+            height: 300px;
+            background-color: var(--yellow);
+            top: -50px;
+            right: -50px;
+            opacity: 0.2;
+        }
+
+        .hero::after {
+            width: 200px;
+            height: 200px;
+            background-color: var(--orange);
+            bottom: 50px;
+            left: -50px;
+            opacity: 0.2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .typewriter {
+            color: var(--orange);
+            font-family: 'Fira Code', monospace;
+            border-right: 3px solid var(--orange);
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: var(--orange) }
+        }
+
+        .floating-img {
+            animation: float 4s ease-in-out infinite;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            box-shadow: 0 20px 40px rgba(74, 57, 51, 0.2);
+            border: 5px solid var(--white);
+            background-color: var(--beige);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto;
+        }
+
+        .floating-img i {
+            font-size: 8rem;
+            color: var(--dark-brown);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* =========================================
+           SECCIONES GENERALES
+           ========================================= */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 40px;
+            color: var(--dark-brown);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            bottom: -10px;
+            left: 25%;
+            background: linear-gradient(90deg, var(--yellow), var(--orange));
+            border-radius: 2px;
+        }
+
+        /* =========================================
+           HABILIDADES (SKILLS)
+           ========================================= */
+        .skill-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-bottom: 4px solid transparent;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--orange);
+            box-shadow: 0 15px 30px rgba(228, 88, 38, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            color: var(--dark-brown);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-card:hover .skill-icon {
+            color: var(--orange);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* =========================================
+           PROYECTOS (IMÁGENES VERIFICADAS)
+           ========================================= */
+        .project-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: var(--white);
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+            position: relative;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(74, 57, 51, 0.15);
+        }
+
+        /* Contenedor de la imagen para aplicar el efecto de zoom */
+        .project-img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .project-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top; /* Enfoca la parte superior de las capturas */
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-img-container img {
+            transform: scale(1.1);
+        }
+
+        .project-body {
+            padding: 25px;
+        }
+
+        .tech-badge {
+            background-color: var(--beige);
+            color: var(--dark-brown);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover .tech-badge {
+            background-color: var(--orange);
+            color: var(--white);
+        }
+
+        /* =========================================
+           FOOTER
+           ========================================= */
+        footer {
+            background-color: var(--dark-brown);
+            color: var(--beige);
+            padding: 40px 0 20px;
+        }
+
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.1);
+            color: var(--beige);
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icon:hover {
+            background-color: var(--orange);
+            color: var(--white);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(228, 88, 38, 0.4);
+        }
+
+        /* =========================================
+           ANIMACIONES AL SCROLL (JS)
+           ========================================= */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-code-slash me-2 text-orange"></i>Paula.dev</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#hero">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">Sobre mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Habilidades</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Proyectos</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 text-center text-lg-start reveal">
+                    <h5 class="text-orange fw-bold mb-3">¡Hola! Soy</h5>
+                    <h1 class="display-3 fw-bold mb-3 text-dark-brown">Paula Herrera</h1>
+                    <h2 class="h3 mb-4">
+                        Aprendiz SENA en <br>
+                        <span class="typewriter text-orange"></span>
+                    </h2>
+                    <p class="lead mb-4 text-muted">
+                        Apasionada por el desarrollo de software, la calidad (QA) y la creación de soluciones eficientes. Transformando ideas en código y datos en conocimiento.
+                    </p>
+                    <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+                        <a href="#projects" class="btn btn-custom-primary">Ver Proyectos <i class="bi bi-arrow-right ms-2"></i></a>
+                        <a href="#about" class="btn btn-custom-outline">Conóceme</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center reveal">
+                    <div class="floating-img">
+                        <i class="bi bi-laptop"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="bg-white">
+        <div class="container">
+            <div class="row justify-content-center text-center mb-5 reveal">
+                <div class="col-lg-8">
+                    <h2 class="section-title">Sobre Mí</h2>
+                    <p class="lead text-muted">
+                        Soy estudiante de Tecnología en Análisis y Desarrollo de Software en el SENA. 
+                        Me encanta aprender nuevas tecnologías y enfrentar retos que me permitan crecer tanto personal como profesionalmente.
+                    </p>
+                </div>
+            </div>
+            <div class="row g-4 align-items-center reveal">
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4 bg-beige shadow-sm h-100">
+                        <h4 class="mb-3 text-dark-brown"><i class="bi bi-bullseye text-orange me-2"></i> Mi Enfoque</h4>
+                        <p class="mb-0">Tengo experiencia abarcando el ciclo de vida del software: desde la creación de interfaces atractivas y responsivas con <strong>HTML, CSS y Bootstrap</strong>, pasando por la lógica de backend con <strong>Python y Django</strong>, hasta el diseño y gestión de bases de datos con <strong>MySQL y SQLite3</strong>.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="p-4 rounded-4 bg-beige shadow-sm h-100">
+                        <h4 class="mb-3 text-dark-brown"><i class="bi bi-check2-circle text-orange me-2"></i> Calidad de Software</h4>
+                        <p class="mb-0">Además del desarrollo, tengo un fuerte interés en el <strong>Aseguramiento de la Calidad (QA)</strong>. He documentado casos de prueba, gestionado bitácoras de errores y realizado validaciones exhaustivas en sistemas de gestión, asegurando entregas de alta calidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="bg-light-gray">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="section-title">Mis Habilidades</h2>
+                <p class="text-muted">Tecnologías y herramientas con las que he trabajado</p>
+            </div>
+            <div class="row g-4">
+                <!-- Habilidad 1 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <div class="skill-card">
+                        <i class="bi bi-filetype-py skill-icon"></i>
+                        <h5>Python</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 2 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal" style="transition-delay: 0.1s;">
+                    <div class="skill-card">
+                        <i class="bi bi-filetype-html skill-icon"></i>
+                        <h5>HTML5</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 3 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal" style="transition-delay: 0.2s;">
+                    <div class="skill-card">
+                        <i class="bi bi-filetype-css skill-icon"></i>
+                        <h5>CSS3</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 4 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal" style="transition-delay: 0.3s;">
+                    <div class="skill-card">
+                        <i class="bi bi-bootstrap skill-icon"></i>
+                        <h5>Bootstrap</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 5 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal">
+                    <div class="skill-card">
+                        <i class="bi bi-filetype-js skill-icon"></i>
+                        <h5>JavaScript</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 6 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal" style="transition-delay: 0.1s;">
+                    <div class="skill-card">
+                        <i class="bi bi-database skill-icon"></i>
+                        <h5>MySQL / SQLite</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 7 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal" style="transition-delay: 0.2s;">
+                    <div class="skill-card">
+                        <i class="bi bi-server skill-icon"></i>
+                        <h5>Django</h5>
+                    </div>
+                </div>
+                <!-- Habilidad 8 -->
+                <div class="col-6 col-md-4 col-lg-3 reveal" style="transition-delay: 0.3s;">
+                    <div class="skill-card">
+                        <i class="bi bi-bug skill-icon"></i>
+                        <h5>QA Testing</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION (RUTAS VERIFICADAS) -->
+    <section id="projects" class="bg-white">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="section-title">Mis Proyectos</h2>
+                <p class="text-muted">Una selección de los trabajos que he desarrollado durante mi aprendizaje</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Proyecto 1: QA Documentation -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="project-card">
+                        <div class="project-img-container">
+                            <img src="assets/06-qa-documentacion.png" alt="Documentación QA OperPan">
+                        </div>
+                        <div class="project-body">
+                            <h5 class="card-title fw-bold text-dark-brown mb-3">QA Documentation - OperPan</h5>
+                            <p class="card-text text-muted small">Documentación exhaustiva de pruebas de software. Incluye casos de prueba, reporte de bugs y bitácoras en Markdown.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Markdown</span>
+                                <span class="tech-badge">QA Testing</span>
+                                <span class="tech-badge">Documentación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 2: Backend Python -->
+                <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.1s;">
+                    <div class="project-card">
+                        <div class="project-img-container">
+                            <img src="assets/01-backend-python.png" alt="Backend Python y MySQL">
+                        </div>
+                        <div class="project-body">
+                            <h5 class="card-title fw-bold text-dark-brown mb-3">Backend Python & MySQL</h5>
+                            <p class="card-text text-muted small">Desarrollo de lógica backend utilizando POO. Implementación de conexiones a bases de datos, consultas y manejo de usuarios.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Python</span>
+                                <span class="tech-badge">MySQL</span>
+                                <span class="tech-badge">POO</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 3: Laika Pet Shop -->
+                <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.2s;">
+                    <div class="project-card">
+                        <div class="project-img-container">
+                            <img src="assets/04-laika-professional.png" alt="Laika Pet Shop Profesional">
+                        </div>
+                        <div class="project-body">
+                            <h5 class="card-title fw-bold text-dark-brown mb-3">Laika Pet Shop</h5>
+                            <p class="card-text text-muted small">Maquetación profesional de tienda de mascotas. Implementación de sliders, tarjetas de productos y menús desplegables responsivos.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">HTML5</span>
+                                <span class="tech-badge">CSS3</span>
+                                <span class="tech-badge">Bootstrap 5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 4: Estación Paisa -->
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="project-card">
+                        <div class="project-img-container">
+                            <img src="assets/05-propuesta-homepage.png" alt="Propuesta Homepage Estación Paisa">
+                        </div>
+                        <div class="project-body">
+                            <h5 class="card-title fw-bold text-dark-brown mb-3">Landing Page Estación Paisa</h5>
+                            <p class="card-text text-muted small">Página de aterrizaje para el sistema de gestión de personal "OperPan". Diseño moderno con secciones de características.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Bootstrap</span>
+                                <span class="tech-badge">UI/UX</span>
+                                <span class="tech-badge">Responsive</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 5: Prácticas Bootstrap (Facebook) -->
+                <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.1s;">
+                    <div class="project-card">
+                        <div class="project-img-container">
+                            <img src="assets/02-boostrap-facebook.png" alt="Clon Facebook Bootstrap">
+                        </div>
+                        <div class="project-body">
+                            <h5 class="card-title fw-bold text-dark-brown mb-3">Clon Login Facebook</h5>
+                            <p class="card-text text-muted small">Ejercicio de maquetación web replicando la interfaz de inicio de sesión de Facebook utilizando el sistema de grid y componentes.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Bootstrap</span>
+                                <span class="tech-badge">Grid System</span>
+                                <span class="tech-badge">Forms</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proyecto 6: Prácticas Competencia -->
+                <div class="col-md-6 col-lg-4 reveal" style="transition-delay: 0.2s;">
+                    <div class="project-card">
+                        <div class="project-img-container">
+                            <img src="assets/07-archivo-practicas-competencia.png" alt="Prácticas Competencia SENA">
+                        </div>
+                        <div class="project-body">
+                            <h5 class="card-title fw-bold text-dark-brown mb-3">Prácticas Competencia</h5>
+                            <p class="card-text text-muted small">Colección de ejercicios prácticos y documentación de competencias, incluyendo guías de Spinners y tablas de datos interactivas.</p>
+                            <div class="mt-3">
+                                <span class="tech-badge">Bootstrap</span>
+                                <span class="tech-badge">Components</span>
+                                <span class="tech-badge">SENA</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center">
+        <div class="container">
+            <h3 class="fw-bold mb-3" style="color: var(--yellow);">Paula Herrera</h3>
+            <p class="mb-4">Aprendiz SENA | Desarrollo de Software & QA</p>
+            <div class="mb-4">
+                <!-- Enlaces a Redes Sociales -->
+                <a href="https://github.com/AndreaHerreraDev" class="social-icon" target="_blank" title="GitHub"><i class="bi bi-github"></i></a>
+                <a href="https://www.linkedin.com/in/andrea-herrera" class="social-icon" target="_blank" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="mailto:tu-correo@ejemplo.com" class="social-icon" title="Correo"><i class="bi bi-envelope-fill"></i></a>
+            </div>
+            <p class="small mb-0 text-muted">&copy; 2024 Paula Herrera. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript Personalizado -->
+    <script>
+        // 1. EFECTO MÁQUINA DE ESCRIBIR
+        const textElement = document.querySelector('.typewriter');
+        const words = ["Análisis y Desarrollo de Software", "Desarrollo Backend", "Calidad de Software (QA)"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            
+            if (isDeleting) {
+                textElement.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                typeSpeed = 2000; 
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typeSpeed = 500; 
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 1000);
+        });
+
+        // 2. ANIMACIONES AL HACER SCROLL
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            root: null,
+            threshold: 0.15 
+        });
+
+        revealElements.forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // 3. NAVBAR ACTIVA AL HACER SCROLL
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

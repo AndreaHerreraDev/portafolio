@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OperPan | Estación Paisa</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0F172A;
+            --accent: #eb4c4c;
+            --gray: #64748B;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--primary); }
+        
+        /* Navbar */
+        .navbar-operpan { background: var(--white); padding: 0.8rem 0; box-shadow: 0 2px 12px rgba(15,23,42,0.06); border-bottom: 2px solid var(--accent); }
+        .navbar-operpan .navbar-brand { font-weight: 800; font-size: 1.4rem; color: var(--primary); }
+        .navbar-operpan .navbar-brand span { color: var(--accent); }
+        .navbar-operpan .navbar-brand small { font-size: 0.55rem; font-weight: 400; letter-spacing: 2px; color: var(--gray); display: block; }
+        .nav-link { color: var(--primary) !important; font-weight: 500; font-size: 0.9rem; padding: 0.5rem 1.2rem !important; transition: 0.3s; }
+        .nav-link:hover { color: var(--accent) !important; }
+        .btn-login-nav { background: var(--primary); color: var(--white) !important; border-radius: 50px; padding: 0.5rem 1.8rem; font-weight: 600; transition: 0.3s; border: none; }
+        .btn-login-nav:hover { background: var(--accent); color: var(--primary) !important; transform: translateY(-2px); }
+
+        /* Hero */
+        .hero-section { background: linear-gradient(135deg, var(--primary), #1E293B); padding: 5rem 0; min-height: 480px; display: flex; align-items: center; position: relative; overflow: hidden; }
+        .hero-section::before { content: ''; position: absolute; top: -50%; right: -20%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(245,158,11,0.12), transparent 70%); border-radius: 50%; }
+        .hero-content { position: relative; z-index: 2; color: var(--white); }
+        .hero-content .badge-hero { display: inline-block; background: rgba(245,158,11,0.2); color: var(--white); padding: 0.4rem 1.2rem; border-radius: 50px; font-size: 0.75rem; border: 1px solid rgba(245,158,11,0.3); margin-bottom: 1.5rem; }
+        .hero-content h1 { font-size: 3.5rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.1; letter-spacing: -1px; }
+        .hero-content h1 .highlight { color: var(--accent); }
+        .hero-content p { font-size: 1.1rem; opacity: 0.85; max-width: 520px; line-height: 1.7; font-weight: 300; }
+        .btn-hero-primary { background: var(--accent); color: var(--primary); padding: 0.8rem 2.5rem; border-radius: 50px; font-weight: 700; transition: 0.3s; border: none; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .btn-hero-primary:hover { background: #D97706; transform: translateY(-3px); box-shadow: 0 8px 24px rgba(245,158,11,0.4); }
+        .btn-hero-secondary { background: transparent; color: var(--white); padding: 0.8rem 2.5rem; border-radius: 50px; font-weight: 500; border: 1.5px solid rgba(255,255,255,0.25); transition: 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+        .btn-hero-secondary:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.5); }
+        .hero-image img { max-width: 260px; filter: drop-shadow(0 8px 32px rgba(0,0,0,0.4)); }
+
+        /* Secciones */
+        .section-padding { padding: 4.5rem 0; }
+        .section-title { font-weight: 800; color: var(--primary); font-size: 2.5rem; margin-bottom: 0.5rem; letter-spacing: -0.5px; }
+        .section-title .highlight { color: var(--accent); }
+        .section-subtitle { color: var(--gray); font-weight: 300; max-width: 550px; margin: 0 auto 3rem auto; font-size: 1.1rem; }
+
+        /* Cards */
+        .feature-card { background: var(--white); border-radius: 20px; padding: 2rem 1.8rem; text-align: center; transition: 0.35s; border: 1px solid #E2E8F0; height: 100%; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--accent); opacity: 0; transition: 0.35s; }
+        .feature-card:hover::before { opacity: 1; }
+        .feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 32px rgba(15,23,42,0.08); border-color: var(--accent); }
+        .feature-icon { width: 72px; height: 72px; background: rgba(245,158,11,0.08); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.2rem; font-size: 2rem; color: var(--accent); transition: 0.35s; }
+        .feature-card:hover .feature-icon { background: var(--accent); color: var(--white); transform: scale(1.05); }
+        .feature-card h5 { font-weight: 700; font-size: 1.1rem; color: var(--primary); margin-bottom: 0.6rem; }
+        .feature-card p { font-size: 0.9rem; color: var(--gray); font-weight: 300; line-height: 1.6; }
+
+        /* Stats */
+        .stats-section { background: var(--primary); padding: 3.5rem 0; color: var(--white); }
+        .stat-item { text-align: center; }
+        .stat-number { font-size: 3rem; font-weight: 800; display: block; letter-spacing: -1px; }
+        .stat-number .plus { color: var(--accent); }
+        .stat-label { font-weight: 300; font-size: 0.9rem; opacity: 0.7; margin-top: 0.2rem; display: block; }
+
+        /* About */
+        .about-section { background: var(--white); }
+        .about-content h2 { font-weight: 800; font-size: 2.5rem; color: var(--primary); letter-spacing: -0.5px; }
+        .about-content h2 .highlight { color: var(--accent); }
+        .about-content p { color: var(--gray); font-weight: 300; line-height: 1.8; font-size: 1.1rem; }
+        .about-icon-box { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid #E2E8F0; }
+        .about-icon-box:last-child { border-bottom: none; }
+        .about-icon-box i { font-size: 1.8rem; color: var(--accent); width: 40px; text-align: center; }
+        .about-icon-box span { font-weight: 600; color: var(--primary); }
+        .about-icon-box small { color: var(--gray); font-weight: 300; display: block; }
+        .about-image-card { background: rgba(245,158,11,0.06); border-radius: 20px; padding: 2.5rem; text-align: center; border: 1px solid #E2E8F0; }
+        .about-image-card i { font-size: 3.5rem; color: var(--accent); }
+        .about-image-card h5 { font-weight: 700; margin-top: 1rem; color: var(--primary); }
+        .about-image-card p { font-weight: 300; color: var(--gray); font-size: 0.95rem; }
+
+        /* Footer */
+        .footer-operpan { background: var(--primary); color: #94A3B8; padding: 3rem 0 1.5rem; }
+        .footer-operpan h6 { color: var(--white); font-weight: 700; font-size: 0.95rem; margin-bottom: 1.2rem; }
+        .footer-operpan h6 i { color: var(--accent); }
+        .footer-operpan a { color: #94A3B8; text-decoration: none; transition: 0.3s; display: block; padding: 0.2rem 0; font-size: 0.9rem; font-weight: 300; }
+        .footer-operpan a:hover { color: var(--accent); }
+        .footer-operpan p { font-weight: 300; font-size: 0.9rem; line-height: 1.6; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; margin-top: 2rem; text-align: center; font-size: 0.85rem; font-weight: 300; }
+        .footer-bottom i { color: var(--accent); }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .hero-section { padding: 3rem 0; min-height: auto; }
+            .hero-content p { font-size: 0.95rem; }
+            .section-title { font-size: 1.8rem; }
+            .stat-number { font-size: 2.2rem; }
+            .hero-image img { max-width: 180px; margin-top: 2rem; }
+            .feature-card { padding: 1.5rem; }
+        }
+        @media (max-width: 576px) {
+            .hero-content h1 { font-size: 1.8rem; }
+            .hero-image img { max-width: 140px; }
+            .section-padding { padding: 2.5rem 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-operpan">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="bi bi-building me-2" style="color: var(--accent);"></i>
+                Estación <span>Paisa</span>
+                <small>PANADERÍA &amp; RESTAURANTE</small>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="/">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#funcionalidades">Funcionalidades</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#empresa">Empresa</a></li>
+                    <li class="nav-item">
+                        <a href="{% url 'login' %}" class="btn btn-login-nav ms-lg-2">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 hero-content">
+                    <div class="badge-hero"><i class="bi bi-star-fill me-1"></i> Sistema de Gestión de Personal</div>
+                    <h1>Transformamos la <br><span class="highlight">gestión de tu equipo</span></h1>
+                    <p>OperPan es la solución integral para administrar el talento humano de <strong>Estación Paisa</strong>.</p>
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <a href="{% url 'login' %}" class="btn-hero-primary"><i class="bi bi-rocket-takeoff"></i> Comenzar ahora</a>
+                        <a href="#funcionalidades" class="btn-hero-secondary"><i class="bi bi-play-circle"></i> Ver funcionalidades</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 hero-image text-center">
+                    <img src="LOGO EMPRESA.png" alt="OperPan" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funcionalidades -->
+    <section id="funcionalidades" class="section-padding" style="background: var(--light);">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title">Todo lo que necesitas en <span class="highlight">un solo lugar</span></h2>
+                <p class="section-subtitle">Herramientas diseñadas para optimizar la gestión de tu equipo</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-calendar-check"></i></div><h5>Gestión de Horarios</h5><p>Organiza turnos y descansos eficientemente.</p></div></div>
+                <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-fingerprint"></i></div><h5>Control de Asistencia</h5><p>Registra entradas y salidas con precisión.</p></div></div>
+                <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-file-check"></i></div><h5>Gestión de Permisos</h5><p>Administra solicitudes y certificados.</p></div></div>
+                <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-list-task"></i></div><h5>Tareas Operativas</h5><p>Asigna y da seguimiento a tareas del equipo.</p></div></div>
+                <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-megaphone"></i></div><h5>Comunicación Interna</h5><p>Mantén informado a todo el equipo.</p></div></div>
+                <div class="col-md-4"><div class="feature-card"><div class="feature-icon"><i class="bi bi-graph-up"></i></div><h5>Reportes y KPIs</h5><p>Toma decisiones basadas en datos.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-3 col-6 stat-item"><span class="stat-number">150<span class="plus">+</span></span><span class="stat-label">Empleados activos</span></div>
+                <div class="col-md-3 col-6 stat-item"><span class="stat-number">1.2K<span class="plus">+</span></span><span class="stat-label">Tareas completadas</span></div>
+                <div class="col-md-3 col-6 stat-item"><span class="stat-number">99<span class="plus">%</span></span><span class="stat-label">Tasa de puntualidad</span></div>
+                <div class="col-md-3 col-6 stat-item"><span class="stat-number">24/7</span><span class="stat-label">Disponibilidad</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="empresa" class="section-padding about-section">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 about-content">
+                    <h2>Conoce a <span class="highlight">Estación Paisa</span></h2>
+                    <p>Somos una panadería y restaurante con tradición y calidad. OperPan nace para optimizar la gestión de nuestro equipo.</p>
+                    <div class="mt-4">
+                        <div class="about-icon-box"><i class="bi bi-geo-alt"></i><div><span>Colombia</span><small>Ubicación principal</small></div></div>
+                        <div class="about-icon-box"><i class="bi bi-calendar3"></i><div><span>Fundada 2024</span><small>Más de 2 años de experiencia</small></div></div>
+                        <div class="about-icon-box"><i class="bi bi-people"></i><div><span>+50 colaboradores</span><small>Equipo comprometido</small></div></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image-card">
+                        <i class="bi bi-shield-check"></i>
+                        <h5>Trazabilidad garantizada</h5>
+                        <p>Cada acción queda registrada con fecha y hora. Auditoría completa para total transparencia.</p>
+                        <div class="mt-3"><span class="badge" style="background: var(--accent); color: var(--primary); padding: 0.5rem 1.2rem; font-weight: 600;"><i class="bi bi-check-circle"></i> Seguridad y confianza</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-operpan">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <h6><i class="bi bi-building me-2"></i>Estación Paisa</h6>
+                    <p>Panadería &amp; Restaurante<br>Sistema de Gestión de Personal</p>
+                    <small style="opacity: 0.5;">© 2026 Todos los derechos reservados.</small>
+                </div>
+                <div class="col-md-2">
+                    <h6>Navegación</h6>
+                    <a href="/">Inicio</a>
+                    <a href="#funcionalidades">Funcionalidades</a>
+                    <a href="#empresa">Empresa</a>
+                </div>
+                <div class="col-md-3">
+                    <h6>Seguridad y cumplimiento</h6>
+                    <a href="#"><i class="bi bi-shield-lock me-1"></i> Auditoría continua</a>
+                    <a href="#"><i class="bi bi-lock me-1"></i> Datos encriptados</a>
+                    <a href="#"><i class="bi bi-person-badge me-1"></i> Roles y permisos</a>
+                </div>
+                <div class="col-md-3">
+                    <h6>Contacto y soporte</h6>
+                    <p style="font-size: 0.9rem;"><i class="bi bi-envelope me-1" style="color: var(--accent);"></i> soporte@operpan.com<br><i class="bi bi-telephone me-1" style="color: var(--accent);"></i> +57 300 123 4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom"><i class="bi bi-shield-check me-1"></i> OperPan · Estación Paisa · <span style="color: var(--accent);">Tecnología para tu equipo</span></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/homepage.js"></script>
+</body>
+</html>
