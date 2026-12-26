@@ -133,8 +133,7 @@ automático; y la IA generativa aparece dentro del aprendizaje profundo.
 La imagen los presenta como áreas relacionadas y anidadas. Más adelante
 estudiaré qué caracteriza a cada una y cómo se diferencian.
 
-![Diapositiva: AI Stack y Oracle AI
-Stack](imagenes/03_pila_IA_y_pila_Oracle.webp)
+![Diapositiva : AI Stack y Oracle AI Stack ](img/Oracle_AI_Stack.png)
 
 ### 3.2 Oracle AI Stack: las capas de la pila de IA de Oracle
 
@@ -316,22 +315,4 @@ cuando estudiemos esos conceptos y podamos contrastarlos con la
 documentación correspondiente.
 
 ------------------------------------------------------------------------
-
-## 8. Cómo continuaré este diario
-
-Cuando retome el curso, compartiré la siguiente diapositiva, texto o
-explicación. Añadiré el nuevo contenido aquí, manteniendo:
-
--   Mi voz en primera persona.
--   El orden del curso.
--   Las palabras técnicas en inglés junto a su traducción.
--   Las siglas desarrolladas la primera vez que aparezcan.
--   Ejemplos y conexiones con desarrollo de software y QA.
--   Diagramas e imágenes de las diapositivas.
--   Preguntas para comprobar mi comprensión.
--   Fuentes oficiales cuando estudiemos definiciones o detalles
-    técnicos.
-
-**Mi objetivo no es solo aprobar una certificación: es construir
-conocimientos que pueda explicar, aplicar y utilizar profesionalmente.**
 
