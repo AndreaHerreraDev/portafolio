@@ -58,3 +58,6 @@ Aquí documento el proceso de aseguramiento de calidad (QA) del sistema de gesti
 
 ### 🛠️ Bitácoras Técnicas y Resolución de Incidentes
 * [Bitácora de Resolución de Errores](Bitacora_Resolucion_Errores.md) - Documentación del ciclo de vida de conflictos de Git, migraciones de base de datos y depuración de entornos compartidos.
+
+###  Bitacora profundizando el término TDD (Desarrollo basado en pruebas)
+* [Bitacora Investigación sobre TDD](desarrollo_basado_en_pruebas_tdd.md) 
